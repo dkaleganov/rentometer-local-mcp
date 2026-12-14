@@ -57,7 +57,7 @@
         },
         {
           "name": "RENTOMETER_STATE_DIR",
-          "description": "Where the spend journal lives. Defaults to $XDG_STATE_HOME/rentometer-local-mcp, else ~/.local/state/rentometer-local-mcp. Keep it on a local disk.",
+          "description": "Where the spend journal and the ledger of paid calls live. Defaults to $XDG_STATE_HOME/rentometer-local-mcp, else ~/.local/state/rentometer-local-mcp. Keep it on a local disk.",
           "isRequired": false,
           "isSecret": false
         },

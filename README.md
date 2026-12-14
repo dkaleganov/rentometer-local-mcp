@@ -33,20 +33,12 @@ The name says what this is: a server you run locally with your own key. It leave
 
 ## Quickstart
 
-Clone and install:
-
-```bash
-git clone https://github.com/dkaleganov/rentometer-local-mcp.git
-```
-
-```bash
-cd rentometer-local-mcp && uv sync --frozen
-```
+### From PyPI, without a clone
 
 Register it with your MCP client. For Claude Code:
 
 ```bash
-claude mcp add rentometer-local --env RENTOMETER_API_KEY=your-key --env RENTOMETER_DAILY_QUICKVIEW_CREDITS=5 --env RENTOMETER_DAILY_PREMIUM_CREDITS=2 -- /absolute/path/to/rentometer-local-mcp/.venv/bin/rentometer-local-mcp
+claude mcp add rentometer-local --env RENTOMETER_API_KEY=your-key --env RENTOMETER_DAILY_QUICKVIEW_CREDITS=5 --env RENTOMETER_DAILY_PREMIUM_CREDITS=2 -- uvx rentometer-local-mcp@0.1.0
 ```
 
 For a client that takes JSON:
@@ -55,7 +47,8 @@ For a client that takes JSON:
 {
   "mcpServers": {
     "rentometer-local": {
-      "command": "/absolute/path/to/rentometer-local-mcp/.venv/bin/rentometer-local-mcp",
+      "command": "uvx",
+      "args": ["rentometer-local-mcp@0.1.0"],
       "env": {
         "RENTOMETER_API_KEY": "your-key",
         "RENTOMETER_DAILY_QUICKVIEW_CREDITS": "5",
@@ -66,9 +59,33 @@ For a client that takes JSON:
 }
 ```
 
-A key in a config file is a key on disk in plain text. If you use a secret manager, start the server through it so the key exists only in the server's environment. With the 1Password CLI, for example, the command becomes `op run --env-file=/path/to/rentometer.env -- /absolute/path/to/.venv/bin/rentometer-local-mcp`, where the env file holds an `op://` reference in place of the key.
+The version is pinned on purpose: a new release reaches you when you change the number, not before. `uvx` resolves this package's own dependencies when it first installs it. For the locked and hashed set, use a clone.
 
-Then ask your assistant something like:
+### From a clone, with locked dependencies
+
+```bash
+git clone https://github.com/dkaleganov/rentometer-local-mcp.git
+```
+
+```bash
+cd rentometer-local-mcp && uv sync --frozen
+```
+
+Then register the clone's own command in place of `uvx rentometer-local-mcp@0.1.0`. For Claude Code:
+
+```bash
+claude mcp add rentometer-local --env RENTOMETER_API_KEY=your-key --env RENTOMETER_DAILY_QUICKVIEW_CREDITS=5 --env RENTOMETER_DAILY_PREMIUM_CREDITS=2 -- /absolute/path/to/rentometer-local-mcp/.venv/bin/rentometer-local-mcp
+```
+
+In a JSON config, `command` is that path and there are no `args`.
+
+### Keep the key out of the config
+
+A key in a config file is a key on disk in plain text. If you use a secret manager, start the server through it so the key exists only in the server's environment. With the 1Password CLI, for example, the command becomes `op run --env-file=/path/to/rentometer.env -- uvx rentometer-local-mcp@0.1.0`, where the env file holds an `op://` reference in place of the key.
+
+### First questions
+
+Ask your assistant something like:
 
 - "What does Rentometer cost per call, and what's my budget today?"
 - "What should a 3-bedroom house at 100 Example Avenue, Springfield, IL rent for?"
@@ -216,7 +233,7 @@ This server holds no Rentometer documentation and no Rentometer data. It sends y
 - **Addresses.** "100 Main St" and "100 Main Street" are two lookups. Only Rentometer's geocoder knows they are one place. So the memory of answers, the block after an unknown outcome and the rule against a second batch all stop the identical call, and a reworded one goes out and is charged. A search token names one run of a search. Comps asked for by that token and by the address behind it are recognised as one call only while the server process that ran the summary is still running.
 - **The state folder.** The caps trust the journal. Someone who can rename or delete that folder can reset them, at once and without a restart; so can anyone who can edit the server's settings. An agent with a shell on the same account can do both. See [Before a run nobody watches](#before-a-run-nobody-watches).
 - **One report per search token, not per search.** A rent summary bought again with `refresh=true` returns a new token, and a report for that token is a new report and a new credit.
-- **Pinned dependencies need a clone.** The lock file pins every dependency for a clone installed with `uv sync --frozen`. A launcher that installs the package from an index resolves version ranges when it installs.
+- **Pinned dependencies need a clone.** The lock file pins every dependency for a clone installed with `uv sync --frozen`. `uvx`, or any launcher that installs the package from PyPI, pins this package's version and resolves its dependencies' version ranges when it installs.
 - **Caps count this server's spending only**, on this machine.
 - **Polling limits and the rate-limit pause** are per server process.
 
@@ -234,8 +251,8 @@ uv run pytest -q
 uv run ruff check . && uv run mypy --strict src
 ```
 
-The tests open no sockets and need no key. See [AGENTS.md](AGENTS.md) for the rules of the repo and [docs/design.md](docs/design.md) for how the controls fit together. Security reports: [SECURITY.md](SECURITY.md).
+The tests open no sockets and need no key. See [AGENTS.md](https://github.com/dkaleganov/rentometer-local-mcp/blob/v0.1.0/AGENTS.md) for the rules of the repo and [docs/design.md](https://github.com/dkaleganov/rentometer-local-mcp/blob/v0.1.0/docs/design.md) for how the controls fit together. Security reports: [SECURITY.md](https://github.com/dkaleganov/rentometer-local-mcp/blob/v0.1.0/SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The licence covers this software only. It grants no rights in Rentometer's API, data, documentation or name.
+MIT. See [LICENSE](https://github.com/dkaleganov/rentometer-local-mcp/blob/v0.1.0/LICENSE). The licence covers this software only. It grants no rights in Rentometer's API, data, documentation or name.

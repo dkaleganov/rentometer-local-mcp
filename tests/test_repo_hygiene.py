@@ -142,6 +142,21 @@ def test_versions_agree() -> None:
     assert [package["version"] for package in registry["packages"]] == [__version__]
 
 
+def test_the_readme_is_pinned_to_this_version_and_works_off_github() -> None:
+    """PyPI shows a frozen copy of the README. A relative link leads nowhere
+    there, and a link to the default branch would drift from the release."""
+    from rentometer_local_mcp import __version__
+    from rentometer_local_mcp.server import SERVER_NAME, WEBSITE_URL
+
+    readme = (ROOT / "README.md").read_text()
+    installs = re.findall(rf"{re.escape(SERVER_NAME)}@([0-9][0-9A-Za-z.]*)", readme)
+    assert installs and set(installs) == {__version__}, installs
+    pins = re.findall(rf"{re.escape(WEBSITE_URL)}/blob/([^/)]+)/", readme)
+    assert len(pins) >= 4 and set(pins) == {f"v{__version__}"}, pins
+    relative = re.findall(r"\]\((?!https?://|#)[^)]+\)", readme)
+    assert not relative, relative
+
+
 def test_the_registry_entry_matches_the_package() -> None:
     from rentometer_local_mcp import config
     from rentometer_local_mcp.server import SERVER_NAME, SERVER_TITLE, WEBSITE_URL
