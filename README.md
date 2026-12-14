@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.dkaleganov/rentometer-local-mcp -->
 
+[![dkaleganov/rentometer-local-mcp MCP server](https://glama.ai/mcp/servers/dkaleganov/rentometer-local-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dkaleganov/rentometer-local-mcp)
+
 An unofficial, local [MCP](https://modelcontextprotocol.io) server for the [Rentometer API](https://www.rentometer.com/developers/api_docs). It lets an AI client such as Claude or Codex look up rent statistics, comparable listings and market data with your own Rentometer API key, tells the model what every call costs before it makes one, and stops spending at a daily cap you set.
 
 **Unofficial.** This project is not affiliated with, endorsed by or supported by Rentometer, Inc. "Rentometer" is a trademark of Rentometer, Inc., used here only to say which API this software talks to. You need your own Rentometer account, and [Rentometer's terms](https://www.rentometer.com/terms-of-use) govern your use of its API and data.
