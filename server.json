@@ -1,0 +1,109 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dkaleganov/rentometer-local-mcp",
+  "title": "Rentometer (unofficial, local)",
+  "description": "Unofficial local server for the Rentometer API: rent data, per-call costs and daily spend caps.",
+  "repository": {
+    "url": "https://github.com/dkaleganov/rentometer-local-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "rentometer-local-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RENTOMETER_API_KEY",
+          "description": "Your own Rentometer API key, from a Pro subscription with API access. Needed for any call to Rentometer.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "RENTOMETER_DAILY_QUICKVIEW_CREDITS",
+          "description": "QuickView credits that may be spent per UTC day. 0, the default, switches off the rent summary, area facts, ranking and screening tools.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_DAILY_PREMIUM_CREDITS",
+          "description": "Premium credits that may be spent per UTC day. 0, the default, switches off the nearby comps and listing history tools.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_DAILY_PRO_REPORT_CREDITS",
+          "description": "Pro Report credits that may be spent per UTC day. 0, the default, switches off report requests.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_MAX_BATCH_SIZE",
+          "description": "Most properties in one batch, up to 1,000; each costs a QuickView credit. 0, the default, means no batch tool.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_DOWNLOAD_DIR",
+          "description": "An existing folder where Pro Report PDFs may be saved. Unset, the default, means no saving tool.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_STATE_DIR",
+          "description": "Where the spend journal lives. Defaults to $XDG_STATE_HOME/rentometer-local-mcp, else ~/.local/state/rentometer-local-mcp. Keep it on a local disk.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_CACHE_TTL_SECONDS",
+          "description": "How long an identical lookup is answered from memory, in seconds. Default 43200; 0 turns that off.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_USD_PER_QUICKVIEW_CREDIT",
+          "description": "Your own price per QuickView credit, to make dollar estimates exact.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_USD_PER_PREMIUM_CREDIT",
+          "description": "Your own price per Premium credit, to make dollar estimates exact.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_USD_PER_PRO_REPORT_CREDIT",
+          "description": "Your own price per Pro Report credit, to make dollar estimates exact.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_TOOL_TAG",
+          "description": "An analytics label sent to Rentometer as its tool parameter. Unset, the default, sends none.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_TIMEOUT_SECONDS",
+          "description": "Seconds allowed for one whole exchange with Rentometer, 5 to 120. Default 30.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RENTOMETER_LOG_LEVEL",
+          "description": "WARNING by default. INFO adds one line per call to stderr: tool, route and duration, never an argument.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

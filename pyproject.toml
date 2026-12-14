@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rentometer-local-mcp"
+version = "0.1.0"
+description = "Unofficial local MCP server for the Rentometer API: every documented operation, per-call credit costs and spend caps."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dima Kaleganov" }]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "rentometer", "rent", "rental-comps", "real-estate"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+dependencies = [
+  "mcp>=2.2,<3",
+  "mcp-types>=2.2,<3",
+  "anyio>=4.15,<5",
+  "httpx>=0.28,<1",
+  "pydantic>=2.13,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/dkaleganov/rentometer-local-mcp"
+Repository = "https://github.com/dkaleganov/rentometer-local-mcp"
+Issues = "https://github.com/dkaleganov/rentometer-local-mcp/issues"
+
+[project.scripts]
+rentometer-local-mcp = "rentometer_local_mcp.server:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1,<10",
+  "ruff>=0.14",
+  "mypy>=1.19",
+  "bandit>=1.9",
+  "pip-audit>=2.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rentometer_local_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/docs",
+  "/README.md",
+  "/SECURITY.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
+  "/pyproject.toml",
+  "/uv.lock",
+  "/server.json",
+  "/glama.json",
+  "/.env.example",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT", "ASYNC"]
+ignore = [
+  "S101", # assert is the point of a test, and src/ uses none
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S105", "S106", "S107", # fixture strings that look like credentials
+  "PT018",                # several facts about one result read better in one assertion
+  "E501",                 # fixture bodies and long test names
+  "ASYNC221", "ASYNC230", "ASYNC240", # a test may block while it inspects files and processes
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]

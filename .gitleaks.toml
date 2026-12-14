@@ -1,0 +1,86 @@
+# gitleaks configuration for rentometer-local-mcp.
+#
+# This repository is public, and the one thing its users hold is a Rentometer
+# API key that spends their credits. The upstream ruleset stays on, and three
+# rules are added for the shapes this project deals in.
+#
+# Two choices, both on purpose:
+#
+# 1. Rules are keyword-anchored. Each runs only where the text names the thing
+#    (an API-key variable, a bearer header, a signed link), so they can be
+#    strict without firing on every long identifier in the tree.
+#
+# 2. tests/ is NOT allowlisted by path. The test tree is where a real key is
+#    most likely to be pasted during debugging and forgotten. The made-up
+#    values the tests use are allowlisted one by one, by value, below. A new
+#    fixture credential means editing this file, which puts a person in front
+#    of the decision.
+#
+# Run both scans before every push:
+#   gitleaks git --no-banner --redact     # commit history
+#   gitleaks dir --no-banner --redact     # working tree
+#
+# --redact matters: without it gitleaks prints what it found, and the scan log
+# becomes the leak.
+
+title = "rentometer-local-mcp"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "rentometer-api-key"
+description = "Rentometer API key assigned to its variable"
+regex = '''(?i)\brentometer[_-]?api[_-]?key["']?\s*[:=]{1,2}\s*["']?([A-Za-z0-9][A-Za-z0-9._~+/=-]{15,200})["']?'''
+keywords = ["rentometer_api_key", "rentometer-api-key", "rentometerapikey"]
+
+[[rules]]
+id = "rentometer-bearer-token"
+description = "Bearer token in an Authorization header"
+regex = '''(?i)\bbearer\s+([A-Za-z0-9][A-Za-z0-9._~+/=-]{23,200})'''
+keywords = ["bearer"]
+entropy = 3.0
+
+[[rules]]
+id = "rentometer-signed-link"
+description = "Signed auth_key from a Rentometer link: it works without the API key"
+regex = '''(?i)\bauth_key=([A-Za-z0-9][A-Za-z0-9._~+/-]{11,200})'''
+keywords = ["auth_key"]
+
+[[allowlists]]
+description = "Build artifacts, virtualenvs and the dependency lock"
+paths = [
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)\.pytest_cache/''',
+  '''(^|/)\.ruff_cache/''',
+  '''(^|/)\.mypy_cache/''',
+  '''(^|/)dist/''',
+  '''\.py[cod]$''',
+  '''(^|/)uv\.lock$''',
+  '''(^|/)\.git/''',
+]
+
+[[allowlists]]
+description = "Made-up fixture credentials, listed individually and on purpose"
+# Each entry is a literal a reader can find in tests/, anchored at both ends:
+# anchored at the start only, it would also forgive a real credential that
+# happens to begin the same way.
+regexTarget = "secret"
+regexes = [
+  # tests/conftest.py: the canary key whose only job is to be searched for.
+  '''^rk_canary_7Qm2Zx9LpV4tB8nW3cY6hJ1dF5sK0aRe$''',
+  # tests/test_rules.py: a key-shaped value for the settings tests.
+  '''^abcdefghij0123456789$''',
+  # tests/test_privacy.py: a bearer-shaped run the redactor must remove.
+  '''^abcdefghijklmnopqrstuvwx$''',
+  # Signed-link placeholders in fixture responses.
+  '''^SIGNED-KEY-[0-9]$''',
+]
+
+[[allowlists]]
+description = "Documentation placeholders"
+regexTarget = "secret"
+regexes = [
+  '''^your-key$''',
+]

@@ -1,0 +1,755 @@
+{
+ "atlas_facts": {
+  "shape": {
+   "area": {
+    "area_type": "str=PlaceGeometry",
+    "name": "str",
+    "parent_slug": "str",
+    "slug": "str",
+    "type": "str=City"
+   },
+   "calculated_at": "str",
+   "credits_remaining": "int",
+   "facts": {
+    "acs": {
+     "bachelors_or_higher_pct": "float",
+     "cost_burdened_renter_pct": "float",
+     "effective_property_tax_rate_pct": "float",
+     "gross_rent_yield_pct": "float",
+     "households": "int",
+     "housing_units": "int",
+     "mean_commute_minutes": "float",
+     "median_age": "float",
+     "median_gross_rent": "int",
+     "median_home_value": "int",
+     "median_household_income": "int",
+     "median_real_estate_taxes": "int",
+     "median_year_built": "int",
+     "multifamily_5plus_share_pct": "float",
+     "population": "int",
+     "poverty_rate_pct": "float",
+     "price_to_rent_ratio": "float",
+     "race_asian_pct": "float",
+     "race_black_pct": "float",
+     "race_hispanic_pct": "float",
+     "race_white_pct": "float",
+     "rent_to_income_pct": "float",
+     "rental_vacancy_rate_pct": "float",
+     "renter_households": "int",
+     "renter_share_pct": "float",
+     "vacancy_rate_pct": "float"
+    },
+    "bls_laus": {
+     "current_month": "str",
+     "current_rate": "float",
+     "inherited_from": {
+      "geoid": "str"
+     },
+     "rate_12mo_ago": "float",
+     "rate_change_12mo_pts": "float"
+    },
+    "bls_qcew": {
+     "current_avg_employment": "int",
+     "current_avg_weekly_wage": "int",
+     "current_quarter": "str",
+     "employment_yoy_pct": "float",
+     "inherited_from": {
+      "geoid": "str"
+     },
+     "present": "bool",
+     "prior_year_avg_employment": "int",
+     "prior_year_avg_weekly_wage": "int",
+     "prior_year_quarter": "str",
+     "wage_yoy_pct": "float"
+    },
+    "census_bps": {
+     "five_plus_units": "int",
+     "multi_family_share_pct": "float",
+     "multi_family_units": "int",
+     "present": "bool",
+     "prior_year_total_units": "int",
+     "single_family_units": "int",
+     "total_units": "int",
+     "vintage_year": "int",
+     "yoy_change_pct": "float"
+    },
+    "hud_chas": {
+     "by_income_band": [
+      {
+       "burdened_pct": "float",
+       "key": "str",
+       "label": "str",
+       "severely_burdened_pct": "float"
+      },
+      "len=5"
+     ],
+     "cost_burdened_renter_households": "int",
+     "cost_burdened_renter_pct": "float",
+     "low_income_cost_burdened_pct": "float",
+     "present": "bool",
+     "renter_households_total": "int",
+     "severely_cost_burdened_renter_pct": "float",
+     "synthesized": "bool",
+     "vintage": "str"
+    }
+   },
+   "rent_breakdown": {
+    "bedroom_stats": {
+     "0": {
+      "count": "int",
+      "max": "int",
+      "mean": "float",
+      "median": "int",
+      "min": "int"
+     },
+     "1": {
+      "count": "int",
+      "max": "int",
+      "mean": "float",
+      "median": "int",
+      "min": "int"
+     },
+     "2": {
+      "count": "int",
+      "max": "int",
+      "mean": "float",
+      "median": "float",
+      "min": "int"
+     },
+     "3": {
+      "count": "int",
+      "max": "int",
+      "mean": "float",
+      "median": "int",
+      "min": "int"
+     },
+     "4": {
+      "count": "int",
+      "max": "int",
+      "mean": "float",
+      "median": "int",
+      "min": "int"
+     }
+    },
+    "building_types": {
+     "apartment": {
+      "by_bedroom": {
+       "0": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "1": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "2": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "3": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "4": {
+        "median": "float",
+        "yoy_pct": "float"
+       }
+      },
+      "median": "float",
+      "yoy_pct": "float"
+     },
+     "computed_at": "str",
+     "house": {
+      "by_bedroom": {
+       "0": {
+        "median": "NoneType",
+        "yoy_pct": "NoneType"
+       },
+       "1": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "2": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "3": {
+        "median": "float",
+        "yoy_pct": "float"
+       },
+       "4": {
+        "median": "float",
+        "yoy_pct": "float"
+       }
+      },
+      "median": "float",
+      "yoy_pct": "float"
+     },
+     "yoy_basis": "str=live"
+    },
+    "derived": {
+     "acs_vintage": "str",
+     "computed_at": "str",
+     "gross_yield_pct": "float",
+     "rent_to_income_pct": "float",
+     "vs_acs_gross_rent_pct": "float",
+     "yoy_basis": "str=live",
+     "yoy_pct": "float"
+    },
+    "grouped_breakdown_stats": {
+     "apartment": {
+      "0": {
+       "avg": "float",
+       "max": "int",
+       "median": "int",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "1": {
+       "avg": "float",
+       "max": "int",
+       "median": "int",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "2": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "3": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "4": {
+       "avg": "float",
+       "max": "int",
+       "median": "int",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      }
+     },
+     "flat": {
+      "2": {
+       "avg": "float",
+       "max": "int",
+       "median": "int",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "3": {
+       "avg": "float",
+       "max": "int",
+       "median": "int",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      }
+     },
+     "house": {
+      "1": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "2": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "3": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      },
+      "4": {
+       "avg": "float",
+       "max": "int",
+       "median": "float",
+       "min": "int",
+       "percentile_25": "int",
+       "percentile_75": "int"
+      }
+     }
+    },
+    "max": "float",
+    "mean": "int",
+    "median": "float",
+    "min": "float",
+    "percentile_25": "int",
+    "percentile_75": "int",
+    "samples": "int"
+   },
+   "sources": {
+    "acs": {
+     "geoid": "str",
+     "methodology_url": "str",
+     "metrics": [
+      {
+       "deep_link": "str",
+       "derivation": "str",
+       "description": "str",
+       "key": "str",
+       "label": "str",
+       "tables": [
+        "str",
+        "len=1"
+       ]
+      },
+      "len=21"
+     ],
+     "name": "str",
+     "summary_level": "str=place",
+     "vintage": "str"
+    },
+    "bls_laus": {
+     "geoid": "str",
+     "methodology_url": "str",
+     "metrics": [
+      {
+       "deep_link": "str",
+       "derivation": "str",
+       "description": "str",
+       "key": "str",
+       "label": "str"
+      },
+      "len=2"
+     ],
+     "name": "str",
+     "summary_level": "str=place",
+     "vintage": "str"
+    },
+    "bls_qcew": {
+     "geoid": "str",
+     "methodology_url": "str",
+     "metrics": [
+      {
+       "deep_link": "str",
+       "derivation": "str",
+       "description": "str",
+       "key": "str",
+       "label": "str"
+      },
+      "len=6"
+     ],
+     "name": "str",
+     "summary_level": "str=place",
+     "vintage": "str"
+    },
+    "census_bps": {
+     "geoid": "str",
+     "methodology_url": "str",
+     "metrics": [
+      {
+       "deep_link": "str",
+       "derivation": "str",
+       "description": "str",
+       "key": "str",
+       "label": "str"
+      },
+      "len=5"
+     ],
+     "name": "str",
+     "summary_level": "str=place",
+     "vintage": "str"
+    },
+    "hud_chas": {
+     "geoid": "str",
+     "methodology_url": "str",
+     "metrics": [
+      {
+       "deep_link": "str",
+       "derivation": "str",
+       "description": "str",
+       "key": "str",
+       "label": "str"
+      },
+      "len=3"
+     ],
+     "name": "str",
+     "summary_level": "str=place",
+     "vintage": "str"
+    }
+   },
+   "token": "str"
+  },
+  "status": 200
+ },
+ "atlas_metrics": {
+  "shape": {
+   "metrics": [
+    {
+     "area_types": [
+      "str",
+      "len=7"
+     ],
+     "default_order": "str=asc|str=desc",
+     "derivation": "NoneType|str",
+     "description": "str",
+     "entitled": "bool",
+     "family": "str=acs|str=bls_laus|str=bls_qcew|str=census_bps|str=fema_nri|str=fhfa_hpi|str=hud_chas|str=hud_fmr|str=irs_soi_migration|str=nces_ccd|str=nces_ccd_finance|str=osm|str=pep|str=rent",
+     "key": "str",
+     "label": "str",
+     "methodology_url": "str",
+     "requires_flag": "str",
+     "source": "str",
+     "source_url": "str",
+     "unit": "str=count|str=index|str=per_sqkm|str=percent|str=points|str=ratio|str=score|str=usd|str=year"
+    },
+    "len=82"
+   ]
+  },
+  "status": 200
+ },
+ "atlas_rankings": {
+  "shape": {
+   "area_type": "str=county",
+   "credits_remaining": "int",
+   "generated_at": "str",
+   "metric": {
+    "family": "str=acs",
+    "key": "str",
+    "label": "str",
+    "unit": "str=usd"
+   },
+   "order": "str=desc",
+   "rankings": [
+    {
+     "area_type": "str=CountyGeometry",
+     "context": {
+      "record_density": "float"
+     },
+     "display_name": "str",
+     "links": [
+      {
+       "href": "str",
+       "rel": "str"
+      },
+      "len=2"
+     ],
+     "rank": "int",
+     "slug": "str",
+     "type": "str=County",
+     "value": "float"
+    },
+    "len=5"
+   ],
+   "total_candidates": "int",
+   "within": "NoneType"
+  },
+  "status": 200
+ },
+ "atlas_screener": {
+  "shape": {
+   "area_type": "str=county",
+   "credits_remaining": "int",
+   "filters": [
+    {
+     "label": "str",
+     "max": "NoneType",
+     "metric": "str",
+     "min": "float",
+     "unit": "str=usd"
+    },
+    "len=1"
+   ],
+   "generated_at": "str",
+   "results": [
+    {
+     "area_type": "str=CountyGeometry",
+     "context": {
+      "record_density": "float"
+     },
+     "display_name": "str",
+     "links": [
+      {
+       "href": "str",
+       "rel": "str"
+      },
+      "len=2"
+     ],
+     "rank": "int",
+     "slug": "str",
+     "type": "str=County",
+     "values": {
+      "acs.median_household_income": "float"
+     }
+    },
+    "len=5"
+   ],
+   "sort": {
+    "metric": "str",
+    "order": "str=desc"
+   },
+   "total_matches": "int",
+   "within": "NoneType"
+  },
+  "status": 200
+ },
+ "atlas_search": {
+  "shape": {
+   "results": [
+    {
+     "area_type": "str=PlaceGeometry|str=PreciselyNeighborhood",
+     "has_rental_data": "bool",
+     "land_area_sq_mi": "str",
+     "name": "str",
+     "record_density": "float",
+     "slug": "str",
+     "type": "str=City|str=Neighborhood"
+    },
+    "len=5"
+   ]
+  },
+  "status": 200
+ },
+ "batch_status": {
+  "shape": {
+   "batch_id": "str",
+   "credits_charged": "int",
+   "credits_remaining": "int",
+   "processing_time_ms": "int",
+   "results": [
+    {
+     "data": {
+      "bedrooms": "int",
+      "end_date": "NoneType",
+      "latitude": "float",
+      "longitude": "float",
+      "max": "float",
+      "mean": "int",
+      "median": "int",
+      "min": "float",
+      "percentile_25": "int",
+      "percentile_5": "int",
+      "percentile_75": "int",
+      "percentile_95": "int",
+      "radius_miles": "float",
+      "samples": "int",
+      "std_dev": "int"
+     },
+     "index": "int",
+     "input": {
+      "address": "str",
+      "bedrooms": "int",
+      "latitude": "float",
+      "longitude": "float"
+     },
+     "status": "str=success"
+    },
+    "len=1"
+   ],
+   "status": "str=completed",
+   "total_failed": "int",
+   "total_requested": "int",
+   "total_successful": "int"
+  },
+  "status": 200
+ },
+ "batch_submit": {
+  "shape": {
+   "batch_id": "str",
+   "poll_url": "str",
+   "properties_count": "int",
+   "status": "str=pending"
+  },
+  "status": 202
+ },
+ "nearby_comps": {
+  "shape": {
+   "count": "int",
+   "credits_remaining": "int",
+   "end_date": "NoneType",
+   "nearby_properties": [
+    {
+     "address": "str",
+     "baths": "str",
+     "bedrooms": "int",
+     "distance": "float",
+     "dollar_sqft": "float",
+     "last_seen": "str",
+     "latitude": "float",
+     "longitude": "float",
+     "outlier": "bool",
+     "price": "int",
+     "property_type": "str=Apartment|str=apartment",
+     "sqft": "int"
+    },
+    "len=25"
+   ],
+   "search_address": "str",
+   "search_latitude": "str",
+   "search_longitude": "str"
+  },
+  "status": 200
+ },
+ "pro_report_request": {
+  "shape": {
+   "links": [
+    {
+     "href": "str",
+     "rel": "str"
+    },
+    "len=1"
+   ],
+   "pro_report_credits_remaining": "int",
+   "status": "str=added to queue",
+   "token": "str"
+  },
+  "status": 202
+ },
+ "pro_report_status_queued": {
+  "shape": {
+   "links": [
+    {
+     "href": "str",
+     "rel": "str"
+    },
+    "len=1"
+   ],
+   "retry_after": "int",
+   "status": "str=in queue, retry later",
+   "token": "str"
+  },
+  "status": 202
+ },
+ "pro_report_status_ready": {
+  "shape": {
+   "links": [
+    {
+     "href": "str",
+     "rel": "str"
+    },
+    "len=1"
+   ],
+   "status": "str=ready",
+   "token": "str"
+  },
+  "status": 303
+ },
+ "property_rents": {
+  "shape": {
+   "average_update_days": "int",
+   "count": "int",
+   "formatted_address": "str",
+   "latitude": "float",
+   "longitude": "float",
+   "premium_credits_remaining": "int",
+   "property_listings": [
+    {
+     "baths": "str",
+     "bedrooms": "int",
+     "id": "int",
+     "last_seen": "str",
+     "price": "int",
+     "price_per_sqft": "float|int",
+     "sqft": "NoneType|int"
+    },
+    "len=2"
+   ]
+  },
+  "status": 200
+ },
+ "summary": {
+  "shape": {
+   "address": "str",
+   "atlas": [
+    {
+     "area_type": "str=CountyGeometry|str=MetroGeometry|str=PlaceGeometry|str=SchoolDistrictGeometry|str=StateGeometry|str=ZctaGeometry",
+     "geoid": "str",
+     "name": "str",
+     "slug": "str",
+     "type": "str=City|str=County|str=Metro|str=School District|str=State|str=ZIP Code"
+    },
+    "len=6"
+   ],
+   "baths": "str",
+   "bedrooms": "int",
+   "building_type": "str=All",
+   "credits_remaining": "int",
+   "end_date": "NoneType",
+   "facts": {
+    "effective_property_tax_rate_pct": {
+     "source_level": "str=ZCTA",
+     "source_slug": "str",
+     "value": "float"
+    },
+    "fair_market_rent": {
+     "bedrooms": "int",
+     "source_level": "str=ZCTA",
+     "source_slug": "str",
+     "value": "int"
+    },
+    "median_home_value": {
+     "source_level": "str=ZCTA",
+     "source_slug": "str",
+     "value": "int"
+    },
+    "median_real_estate_taxes": {
+     "source_level": "str=ZCTA",
+     "source_slug": "str",
+     "value": "int"
+    },
+    "unemployment_rate_pct": {
+     "as_of": "str",
+     "source_level": "str=ZCTA",
+     "source_slug": "str",
+     "value": "float"
+    }
+   },
+   "latitude": "str",
+   "links": [
+    {
+     "href": "str",
+     "rel": "str"
+    },
+    "len=2"
+   ],
+   "longitude": "str",
+   "look_back_days": "int",
+   "max": "float",
+   "max_price": "NoneType",
+   "max_sqft": "NoneType",
+   "mean": "int",
+   "median": "int",
+   "min": "float",
+   "min_price": "NoneType",
+   "min_sqft": "NoneType",
+   "percentile_10": "int",
+   "percentile_20": "int",
+   "percentile_25": "int",
+   "percentile_5": "int",
+   "percentile_50": "int",
+   "percentile_75": "int",
+   "percentile_80": "int",
+   "percentile_90": "int",
+   "percentile_95": "int",
+   "quickview_url": "str",
+   "radius_miles": "float",
+   "samples": "int",
+   "std_dev": "int",
+   "token": "str"
+  },
+  "status": 200
+ }
+}

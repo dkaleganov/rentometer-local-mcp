@@ -1,0 +1,33 @@
+# Real configuration and credentials. Never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# The spend journal, if someone points RENTOMETER_STATE_DIR at the checkout.
+journal.json
+journal.lock
+
+# Saved reports
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
